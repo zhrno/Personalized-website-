@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="blue">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5" />
+<title>Personal Life OS — One Space. Your Entire Life.</title>
+<meta name="description" content="A private, offline-first personal life management system: tasks, habits, calendar, finance, notes, journal, goals, growth and analytics." />
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111112" media="(prefers-color-scheme: dark)" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Life OS" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="app">
+  <header class="topbar" id="topbar">
+    <button class="icon-btn" data-act="open-drawer" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="topbar-title" id="topbarTitle">Home</div>
+    <div class="topbar-right">
+      <button class="icon-btn" data-act="open-search" aria-label="Search everything">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      </button>
+      <button class="avatar-btn" id="topAvatar" data-act="goto" data-route="settings" aria-label="Profile and settings">T</button>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" data-act="close-drawer" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-label="Main navigation" aria-hidden="true">
+  <div class="drawer-inner" id="drawerInner"></div>
+</aside>
+
+<button class="fab" id="fab" data-act="open-fab" aria-label="Quick actions">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="24" height="24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+</button>
+
+<div id="modalRoot" class="modal-root" aria-live="polite"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+<div class="offline-bar" id="offlineBar" role="status">Offline — your changes are saved on this device and will stay here.</div>
+
+<noscript><div class="noscript">Personal Life OS needs JavaScript to run. Please enable it in your browser.</div></noscript>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
